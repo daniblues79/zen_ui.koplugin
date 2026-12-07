@@ -8,6 +8,7 @@ local PATCH_MODULES = {
     warmth_schedule        = "modules/global/patches/warmth_schedule",
     brightness_schedule    = "modules/global/patches/brightness_schedule",
     menu_top_swipe         = "modules/global/patches/menu_top_swipe",
+    frontlight_bar         = "modules/global/patches/frontlight_bar",
     opds                   = "modules/global/patches/opds",
     cloud_storage_home     = "modules/global/patches/cloud_storage_home",
     kindle_autosuspend_resume = "modules/global/patches/kindle_autosuspend_resume",
@@ -16,6 +17,7 @@ local PATCH_MODULES = {
     kindle_network_profile_guard = "modules/global/patches/kindle_network_profile_guard",
     kindle_wakeup_recovery = "modules/global/patches/kindle_wakeup_recovery",
     kobo_bluetooth_fix     = "modules/global/patches/kobo_bluetooth_fix",
+    connection_alerts      = "modules/global/patches/connection_alerts",
     nonblocking_wifi       = "modules/global/patches/nonblocking_wifi",
     lockdown_mode          = "modules/global/patches/lockdown_mode",
     incognito_mode         = "modules/global/patches/incognito_mode",
@@ -98,6 +100,11 @@ function M.init(logger, plugin)
     local menu_top_swipe_fn = load_patch("menu_top_swipe")
     if menu_top_swipe_fn then
         run_patch(logger, plugin, "menu_top_swipe", menu_top_swipe_fn)
+    end
+
+    local frontlight_bar_fn = load_patch("frontlight_bar")
+    if frontlight_bar_fn then
+        run_patch(logger, plugin, "frontlight_bar", frontlight_bar_fn)
     end
 
     if plugin.config.features.zen_opds ~= false then
@@ -193,6 +200,10 @@ function M.init(logger, plugin)
                 run_patch(logger, plugin, "kobo_bluetooth_fix", kobo_bluetooth_fix_fn)
             end
         end
+    end
+    local connection_alerts_fn = load_patch("connection_alerts")
+    if connection_alerts_fn then
+        run_patch(logger, plugin, "connection_alerts", connection_alerts_fn)
     end
     local nonblocking_wifi_fn = load_patch("nonblocking_wifi")
     if nonblocking_wifi_fn then
